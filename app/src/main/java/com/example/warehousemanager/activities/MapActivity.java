@@ -24,8 +24,8 @@ public class MapActivity extends AppCompatActivity {
 
     // Warehouse Dimensions (For this demo, we assume a 6x4 grid)
     // You can increase this if you want more squares
-    final int TOTAL_ROWS = 40;
-    final int TOTAL_COLS = 20;
+    final int TOTAL_ROWS = 30;
+    final int TOTAL_COLS = 15;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

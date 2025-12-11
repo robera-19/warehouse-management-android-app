@@ -23,7 +23,7 @@
         <!-- ITEM PHOTO PREVIEW -->
         <TextView
             android:text="Tap image to take photo:"
-            android:textColorHint="@color/text_secondary"
+            android:textColor="@color/text_secondary"
             android:layout_marginBottom="5dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
@@ -43,6 +43,7 @@
             android:id="@+id/et_object_name"
             android:hint="Item Name (e.g. Laptop)"
             android:textColorHint="@color/text_secondary"
+            android:textColor="@color/text_primary"
             android:background="@drawable/bg_rounded"
             android:padding="12dp"
             android:layout_width="match_parent"
@@ -77,6 +78,7 @@
                 android:hint="Row #"
                 android:inputType="number"
                 android:textColorHint="@color/text_secondary"
+                android:textColor="@color/text_primary"
                 android:background="@drawable/bg_rounded"
                 android:padding="12dp"
                 android:layout_weight="1"
@@ -89,6 +91,7 @@
                 android:hint="Column #"
                 android:inputType="number"
                 android:textColorHint="@color/text_secondary"
+                android:textColor="@color/text_primary"
                 android:background="@drawable/bg_rounded"
                 android:padding="12dp"
                 android:layout_weight="1"
