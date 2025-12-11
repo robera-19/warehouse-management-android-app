@@ -11,6 +11,7 @@
 
         <TextView
             android:text="Edit Item"
+            android:textColor="#2196F3"
             android:textSize="24sp"
             android:textStyle="bold"
             android:layout_marginBottom="24dp"

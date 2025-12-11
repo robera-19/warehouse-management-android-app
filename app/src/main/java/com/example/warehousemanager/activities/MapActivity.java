@@ -24,8 +24,8 @@ public class MapActivity extends AppCompatActivity {
 
     // Warehouse Dimensions (For this demo, we assume a 6x4 grid)
     // You can increase this if you want more squares
-    final int TOTAL_ROWS = 20;
-    final int TOTAL_COLS = 10;
+    final int TOTAL_ROWS = 40;
+    final int TOTAL_COLS = 20;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,10 +55,10 @@ public class MapActivity extends AppCompatActivity {
 
                 // Set Layout Parameters (Size and Margins)
                 GridLayout.LayoutParams params = new GridLayout.LayoutParams();
-                params.width = 0; // 0 means use weight
-                params.height = 200; // Fixed height for square
+                params.width = 150; // 0 means use weight
+                params.height = 150; // Fixed height for square
                 params.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f); // Weight 1
-                params.setMargins(10, 10, 10, 10);
+                params.setMargins(8, 8, 8, 8);
                 card.setLayoutParams(params);
                 card.setRadius(15);
                 card.setElevation(8);

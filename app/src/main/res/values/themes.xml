@@ -12,6 +12,6 @@
         <item name="colorOnSecondary">#000000</item>
 
         <!-- Status bar color. -->
-        <item name="android:statusBarColor">#d47d04</item>
+        <item name="android:statusBarColor">#0D47A1</item>
     </style>
 </resources>

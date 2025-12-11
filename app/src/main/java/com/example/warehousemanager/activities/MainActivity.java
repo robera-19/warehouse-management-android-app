@@ -5,15 +5,15 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.PopupMenu;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -40,12 +40,11 @@ public class MainActivity extends AppCompatActivity {
     RecyclerView recyclerView;
     TextView tvUserName;
     ImageView imgProfile;
-    LinearLayout profileContainer;
+    CardView profileContainer;
     EditText etSearch;
     Button btnAll, btnElec, btnTools;
     FloatingActionButton fabAdd, fabMap;
 
-    // Data List
     List<Item> itemList = new ArrayList<>();
 
     @Override
@@ -53,37 +52,34 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // 1. Session Check (Must be logged in)
+        // 1. Session Check
         session = new SessionManager(getApplicationContext());
         if (session.checkLogin()) {
             finish();
             return;
         }
 
-        // 2. Initialize Database
         db = new DatabaseHandler(this);
 
-        // 3. Setup UI Views
-        initViews();
+        // 2. Initialize Views
+        try {
+            initViews();
+            setupProfile();
+        } catch (Exception e) {
+            Toast.makeText(this, "Error loading UI: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
 
-        // 4. Setup Profile Header (Top Right)
-        setupProfile();
-
-        // 5. Setup RecyclerView
+        // 3. Setup RecyclerView
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        // 6. Setup Buttons
+        // 4. Setup Buttons
         fabAdd.setOnClickListener(v -> startActivity(new Intent(this, AddItemActivity.class)));
-
-        // Navigation to Visual Map Grid
         fabMap.setOnClickListener(v -> startActivity(new Intent(this, MapActivity.class)));
 
-        // 7. Setup Filter Buttons
-        btnAll.setOnClickListener(v -> loadData(null)); // null means show all
+        btnAll.setOnClickListener(v -> loadData(null));
         btnElec.setOnClickListener(v -> loadData("Electronics"));
         btnTools.setOnClickListener(v -> loadData("Tools"));
 
-        // 8. Setup Search Bar
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -95,11 +91,9 @@ public class MainActivity extends AppCompatActivity {
             public void afterTextChanged(Editable s) {}
         });
 
-        // 9. Initial Data Load
         loadData(null);
     }
 
-    // Refresh list when user comes back from Add/Edit screens
     @Override
     protected void onResume() {
         super.onResume();
@@ -112,27 +106,33 @@ public class MainActivity extends AppCompatActivity {
         profileContainer = findViewById(R.id.layout_profile_container);
         recyclerView = findViewById(R.id.recycler_view);
         etSearch = findViewById(R.id.et_search);
-
-        // Filter Buttons
         btnAll = findViewById(R.id.btn_filter_all);
         btnElec = findViewById(R.id.btn_filter_elec);
         btnTools = findViewById(R.id.btn_filter_tools);
-
-        // Floating Action Buttons
         fabAdd = findViewById(R.id.fab_add);
-        fabMap = findViewById(R.id.fab_map); // You need to add this button in XML
+        fabMap = findViewById(R.id.fab_map);
     }
 
     private void setupProfile() {
         HashMap<String, String> user = session.getUserDetails();
-        tvUserName.setText(user.get(SessionManager.KEY_NAME));
-
+        String name = user.get(SessionManager.KEY_NAME);
         String imageUri = user.get(SessionManager.KEY_IMAGE);
+
+        if (name != null) tvUserName.setText("Hello, " + name);
+
+        // SAFE IMAGE LOADING
         if (imageUri != null && !imageUri.isEmpty()) {
-            Glide.with(this).load(Uri.parse(imageUri)).circleCrop().into(imgProfile);
+            try {
+                Glide.with(this)
+                        .load(Uri.parse(imageUri))
+                        .centerCrop()
+                        .placeholder(android.R.drawable.sym_def_app_icon)
+                        .into(imgProfile);
+            } catch (Exception e) {
+                imgProfile.setImageResource(android.R.drawable.sym_def_app_icon);
+            }
         }
 
-        // Click on profile to Logout
         profileContainer.setOnClickListener(v -> {
             PopupMenu popup = new PopupMenu(MainActivity.this, profileContainer);
             popup.getMenu().add("Logout");
@@ -145,27 +145,23 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // Load data from SQLite and update list
     private void loadData(String category) {
-        if (category == null) {
-            itemList = db.getAllItems();
-        } else {
-            itemList = db.getItemsByCategory(category);
-        }
+        if (category == null) itemList = db.getAllItems();
+        else itemList = db.getItemsByCategory(category);
 
         adapter = new InventoryAdapter(this, itemList);
         recyclerView.setAdapter(adapter);
     }
 
-    // Search logic (Filters the current list in memory)
     private void filterList(String text) {
         List<Item> filteredList = new ArrayList<>();
-        for (Item item : itemList) {
-            if (item.getName().toLowerCase().contains(text.toLowerCase())) {
-                filteredList.add(item);
+        if (itemList != null) {
+            for (Item item : itemList) {
+                if (item.getName().toLowerCase().contains(text.toLowerCase())) {
+                    filteredList.add(item);
+                }
             }
         }
-        // Update adapter with filtered results
         adapter = new InventoryAdapter(this, filteredList);
         recyclerView.setAdapter(adapter);
     }

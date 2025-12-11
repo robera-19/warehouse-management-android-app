@@ -2,7 +2,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp">
+    android:padding="24dp"
+    android:background="#F5F5F5">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,49 +12,60 @@
 
         <TextView
             android:text="Add New Item"
+            android:textColor="#4CAF50"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:layout_marginBottom="24dp"
+            android:layout_marginBottom="20dp"
+            android:layout_gravity="center"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
 
-        <!-- Name + Scanner -->
-        <LinearLayout
+        <!-- ITEM PHOTO PREVIEW -->
+        <TextView
+            android:text="Tap image to take photo:"
+            android:textColorHint="@color/text_secondary"
+            android:layout_marginBottom="5dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <ImageView
+            android:id="@+id/img_item_photo"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:src="@android:drawable/ic_menu_camera"
+            android:background="@drawable/bg_rounded"
+            android:scaleType="centerInside"
+            android:padding="40dp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- NAME -->
+        <EditText
+            android:id="@+id/et_object_name"
+            android:hint="Item Name (e.g. Laptop)"
+            android:textColorHint="@color/text_secondary"
+            android:background="@drawable/bg_rounded"
+            android:padding="12dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="16dp">
+            android:layout_marginBottom="16dp"/>
 
-            <EditText
-                android:id="@+id/et_object_name"
-                android:hint="Object Name"
-                android:layout_weight="1"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"/>
-
-            <ImageButton
-                android:id="@+id/btn_scan"
-                android:src="@android:drawable/ic_menu_camera"
-                android:background="?attr/selectableItemBackground"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:contentDescription="Scan Barcode"/>
-        </LinearLayout>
-
-        <!-- Category -->
+        <!-- CATEGORY -->
         <TextView
             android:text="Category:"
+            android:textColorHint="@color/text_secondary"
+            android:layout_marginBottom="5dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
 
         <Spinner
             android:id="@+id/spinner_category"
+            android:textColorHint="@color/text_secondary"
             android:layout_width="match_parent"
             android:layout_height="50dp"
+            android:background="@drawable/bg_rounded"
             android:layout_marginBottom="16dp"/>
 
-        <!-- Location Inputs -->
+        <!-- LOCATION -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -64,6 +76,9 @@
                 android:id="@+id/et_row"
                 android:hint="Row #"
                 android:inputType="number"
+                android:textColorHint="@color/text_secondary"
+                android:background="@drawable/bg_rounded"
+                android:padding="12dp"
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -71,20 +86,23 @@
 
             <EditText
                 android:id="@+id/et_col"
-                android:hint="Col #"
+                android:hint="Column #"
                 android:inputType="number"
+                android:textColorHint="@color/text_secondary"
+                android:background="@drawable/bg_rounded"
+                android:padding="12dp"
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"/>
         </LinearLayout>
 
-        <!-- Save Button -->
+        <!-- SAVE BUTTON -->
         <Button
             android:id="@+id/btn_save"
             android:text="Save Item"
             android:backgroundTint="#4CAF50"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="55dp"/>
 
     </LinearLayout>
 </ScrollView>

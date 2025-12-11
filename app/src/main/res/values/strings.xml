@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Warehouse Manager</string>
+    <string name="warehouse_map_info">
+        Warehouse Map \nScroll Horizontal and Vertical to View.&#10;
+        <font color='#00AA00'>■</font>Empty space&#10;
+        <font color='#FF8F00'>■</font>Occupied space&#10;
+    </string>
 </resources>

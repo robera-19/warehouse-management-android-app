@@ -24,6 +24,7 @@ public class EditItemActivity extends AppCompatActivity {
     DatabaseHandler db;
     int itemId;
     String originalDate; // We keep the original date added
+    String originalImagePath; // We keep the original image path
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,7 +63,7 @@ public class EditItemActivity extends AppCompatActivity {
 
     private void loadDataFromIntent() {
         if (getIntent().hasExtra("id")) {
-            // Get data
+            // Get data from the Intent
             itemId = getIntent().getIntExtra("id", -1);
             String name = getIntent().getStringExtra("name");
             String category = getIntent().getStringExtra("category");
@@ -70,14 +71,24 @@ public class EditItemActivity extends AppCompatActivity {
             int col = getIntent().getIntExtra("col", 0);
             originalDate = getIntent().getStringExtra("date");
 
+            // Capture image path if passed (to prevent losing it on update)
+            if (getIntent().hasExtra("image_path")) {
+                originalImagePath = getIntent().getStringExtra("image_path");
+            } else {
+                originalImagePath = "";
+            }
+
             // Set data to views
             etName.setText(name);
             etRow.setText(String.valueOf(row));
             etCol.setText(String.valueOf(col));
 
             // Set Spinner Selection
-            ArrayAdapter adapter = (ArrayAdapter) spinnerCategory.getAdapter();
-            if (category != null) {
+            // FIX: Added <String> to avoid the raw type warning
+            @SuppressWarnings("unchecked")
+            ArrayAdapter<String> adapter = (ArrayAdapter<String>) spinnerCategory.getAdapter();
+
+            if (category != null && adapter != null) {
                 int position = adapter.getPosition(category);
                 spinnerCategory.setSelection(position);
             }
@@ -99,9 +110,9 @@ public class EditItemActivity extends AppCompatActivity {
         int row = Integer.parseInt(rowStr);
         int col = Integer.parseInt(colStr);
 
-        // Create Item Object with SAME ID (Important for Update)
-        // We pass "" for image path as we aren't updating it in this simple version
-        Item itemToUpdate = new Item(itemId, name, category, row, col, originalDate, "");
+        // Create Item Object with SAME ID
+        // Pass the originalImagePath so the picture isn't lost during update
+        Item itemToUpdate = new Item(itemId, name, category, row, col, originalDate, originalImagePath);
 
         // Call Database Update
         boolean success = db.updateItem(itemToUpdate);
