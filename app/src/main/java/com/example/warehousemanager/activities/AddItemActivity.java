@@ -126,10 +126,10 @@ public class AddItemActivity extends AppCompatActivity {
         boolean isSuccess = db.addItem(newItem);
 
         if (isSuccess) {
-            Toast.makeText(this, "Saved!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Item Saved successfully!", Toast.LENGTH_SHORT).show();
             finish();
         } else {
-            Toast.makeText(this, "Error: Location Occupied!", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Error: Location already Occupied by another item!", Toast.LENGTH_LONG).show();
         }
     }
 }

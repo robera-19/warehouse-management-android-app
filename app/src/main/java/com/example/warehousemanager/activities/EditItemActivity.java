@@ -118,7 +118,7 @@ public class EditItemActivity extends AppCompatActivity {
         boolean success = db.updateItem(itemToUpdate);
 
         if (success) {
-            Toast.makeText(this, "Item Updated!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Item Updated successfully!", Toast.LENGTH_SHORT).show();
             finish(); // Go back to Dashboard
         } else {
             // This happens if you move the item to a spot that is already taken
@@ -130,7 +130,7 @@ public class EditItemActivity extends AppCompatActivity {
         // Call Database Delete
         db.deleteItem(itemId);
 
-        Toast.makeText(this, "Item Deleted", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Item Deleted successfully!", Toast.LENGTH_SHORT).show();
         finish(); // Go back to Dashboard
     }
 }
